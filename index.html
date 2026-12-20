@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beta 3.0 | Look, Listen, Write — 99 English Words</title>
+<title>Beta 3.1 | Look, Listen, Write — 99 English Words</title>
 <style>
 :root {
   --ink:#252525;
@@ -466,7 +466,6 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
 .letters input:focus {border-color:var(--accent);outline:3px solid #dce6ff;outline-offset:2px}
 .actions {display:flex;align-items:stretch;margin-top:14px;gap:10px;flex-wrap:nowrap}
 .actions button {min-height:46px;padding-inline:14px;flex:0 1 auto}
-#doneBtn {min-width:min(236px,80%);font-size:18px}
 #revealBtn {font-size:16px}
 #writing[data-kind=exact] .actions {display:none}
 .message,.reveal {max-width:435px;margin:12px auto 0;text-align:center}
@@ -561,6 +560,49 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
   .audio-row {gap:6px}
   .nav #nextBtn {font-size:13.5px}
 }
+/* The orange action is available as soon as all three boxes have a letter. */
+#checkHint {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  color:#8a4009;font-size:16px;font-weight:800;line-height:1.2;
+  margin:12px 0 0;
+}
+#checkHint:not([hidden]) + .actions {margin-top:9px}
+#doneBtn {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:364px;min-height:60px;scroll-margin-bottom:16px;
+  padding:11px 18px;border-radius:18px;font-size:clamp(21px,5.6vw,24px);
+  font-weight:800;line-height:1.18;
+  background:#ffa537;color:#342106;border:2px solid #ed8512;
+  box-shadow:0 4px 0 #bd5d06,inset 0 2px 0 #ffca77;
+}
+#doneBtn svg {width:1.23em;height:1.23em;flex:none}
+#doneBtn:enabled svg circle {fill:#fff8df}
+#doneBtn:enabled:active {box-shadow:0 1px 0 #bd5d06;transform:translateY(3px)}
+#nextBtn:enabled {background:#13764e;color:#fff;box-shadow:0 3px 0 #075839}
+#nextBtn:enabled:active {box-shadow:none}
+#nextBtn:disabled,#doneBtn:disabled {
+  background:#edf0f5;border-color:#d9e0e9;color:#647286;
+  opacity:1;box-shadow:none;cursor:default;
+}
+#doneBtn:focus-visible,#nextBtn:focus-visible {outline:3px solid #23489f;outline-offset:4px}
+@media (hover:hover) {
+  #doneBtn:enabled:hover {background:#ffb24e}
+  #nextBtn:enabled:hover {background:#0d6841}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #doneBtn:enabled:not(:active) {animation:checkPulse 1.4s ease-out 3}
+}
+@keyframes checkPulse {
+  0%,100% {box-shadow:0 4px 0 #bd5d06,inset 0 2px 0 #ffca77,0 0 0 0 rgba(255,161,36,0)}
+  30% {box-shadow:0 4px 0 #bd5d06,inset 0 2px 0 #ffca77,0 0 0 3px rgba(255,161,36,.34)}
+  85% {box-shadow:0 4px 0 #bd5d06,inset 0 2px 0 #ffca77,0 0 0 9px rgba(255,161,36,0)}
+}
+@media (max-height:740px) {
+  #doneBtn {min-height:54px;padding:9px 12px;font-size:21px}
+  #checkHint {font-size:15px;margin-top:9px}
+  #checkHint:not([hidden]) + .actions {margin-top:7px}
+  .nav {margin-top:15px}
+}
 </style>
 </head>
 <body>
@@ -642,14 +684,16 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
           <p><strong>Playing together</strong></p>
           <p>Choose <strong>6 words</strong> or <strong>12 words</strong>, then tap <strong>Start Lesson</strong>. Ask your child what she sees. Listen together and let her say the word.</p>
           <p>Tap <strong>Hear the word</strong> for normal speed or 🐢 <strong>Hear it slowly</strong> for the same voice about 25% slower. Repeat either as often as she likes.</p>
-          <p>Let her try one letter in each box. Tap <strong>I wrote it!</strong> when she is ready. She can change her letters before she taps.</p>
+          <p>Let her try one letter in each box. Once all three boxes are full, the <strong>Let’s Check!</strong> button turns orange. Tap it to hear the feedback. She can change her letters before she taps.</p>
           <p><strong>What the sounds mean</strong></p>
           <ul class="feedback-guide">
             <li><strong>Claps and green boxes</strong> mean her spelling matches the picture word.</li>
             <li><strong>A chime and gold boxes</strong> celebrate a spelling that sounds right or comes close. For <strong>KAT</strong> and <strong>CAT</strong>, you can say, “You heard all the sounds! In this word we use C.” For <strong>KEN</strong> and <strong>CAN</strong>, try “You found the first and last sounds. Let’s listen for the middle one.”</li>
             <li><strong>A little tune and blue boxes</strong> invite her to try again. Let her listen slowly and tap <strong>Try again</strong> for fresh boxes.</li>
           </ul>
-          <p>Tap <strong>Show book spelling</strong> after an alternative spelling to compare the two. Different letters are underlined. It’s normal to try different spellings while learning English. There’s no score or penalty. She can always move on.</p>
+          <p>Tap <strong>Show book spelling</strong> after an alternative spelling to compare the two. Different letters are underlined. It’s normal to try different spellings while learning English. There’s no score or penalty.</p>
+          <p><strong>Moving on</strong></p>
+          <p>After the first check on each word, <strong>Next</strong> turns green. Any three-letter attempt counts. She can move on or try again, and the button stays green even if she edits her letters or comes back with <strong>Back</strong>. On the last card, check her attempt to unlock <strong>Finish Lesson</strong>.</p>
           <p>The lesson uses the letters she types to recognize likely sound matches. It can miss a good attempt. It never listens through the microphone. All audio is included, and her answers stay on this page.</p>
           <p>Each round picks different words at random. <strong>Start New Lesson</strong> keeps the same length. Use <strong>Back to Main Page</strong> to change it. The last round’s words stay out of the next draw until you reload the page.</p>
           <p><strong><span class="word-count"></span> three-letter English words</strong></p>
@@ -658,14 +702,16 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
           <p><strong>Como brincar juntos</strong></p>
           <p>Escolha <strong>6 words</strong> (6 palavras) ou <strong>12 words</strong> (12 palavras) e toque em <strong>Start Lesson</strong> (começar a aula). Pergunte à sua filha o que ela vê. Ouçam juntos e deixe que ela repita a palavra.</p>
           <p>Toque em <strong>Hear the word</strong> para ouvir a palavra na velocidade normal ou em 🐢 <strong>Hear it slowly</strong> para ouvir a mesma voz cerca de 25% mais devagar. Ela pode ouvir quantas vezes quiser.</p>
-          <p>Deixe que ela tente escrever uma letra em cada quadrinho. Quando estiver pronta, toque em <strong>I wrote it!</strong> (já escrevi). Ela pode trocar as letras antes de tocar no botão.</p>
+          <p>Deixe que ela tente escrever uma letra em cada quadrinho. Quando preencher os três, o botão <strong>Let’s Check!</strong> (vamos conferir) ficará laranja. Toque nele para ouvir a mensagem. Ela pode trocar as letras antes de tocar no botão.</p>
           <p><strong>O que os sons significam</strong></p>
           <ul class="feedback-guide">
             <li><strong>Palmas e quadrinhos verdes</strong> indicam que ela escreveu a palavra da figura conforme a grafia do livro.</li>
             <li><strong>Um som de sininhos e quadrinhos dourados</strong> valorizam uma tentativa com sons iguais ou parecidos. Se ela escreveu <strong>KAT</strong> para <strong>CAT</strong>, diga “Você ouviu todos os sons! Nesta palavra, usamos a letra C.” Se escreveu <strong>KEN</strong> para <strong>CAN</strong>, experimente dizer “Você acertou o primeiro e o último som. Vamos ouvir o som do meio?”</li>
             <li><strong>Uma melodia suave e quadrinhos azuis</strong> convidam a tentar de novo. Ouçam a palavra devagar e toquem em <strong>Try again</strong> (tentar de novo) para limpar os quadrinhos.</li>
           </ul>
-          <p>Se ela escreveu de outro jeito, toque em <strong>Show book spelling</strong> (mostrar a escrita do livro) para comparar as duas formas. As letras diferentes ficam sublinhadas. É normal experimentar grafias ao aprender inglês. Não há pontuação nem penalidade. Ela pode passar para a próxima palavra quando quiser.</p>
+          <p>Se ela escreveu de outro jeito, toque em <strong>Show book spelling</strong> (mostrar a escrita do livro) para comparar as duas formas. As letras diferentes ficam sublinhadas. É normal experimentar grafias ao aprender inglês. Não há pontuação nem penalidade.</p>
+          <p><strong>Como avançar</strong></p>
+          <p>Depois de conferir a primeira tentativa de cada palavra, o botão <strong>Next</strong> (próxima) fica verde. Qualquer tentativa com três letras vale. Ela pode avançar ou tentar de novo. O botão continua verde se ela mudar as letras ou voltar com <strong>Back</strong>. Na última palavra, confira a tentativa para liberar <strong>Finish Lesson</strong> (terminar a aula).</p>
           <p>A atividade usa as letras digitadas para estimar quais sons ela identificou e pode deixar de reconhecer uma boa tentativa. Não usa o microfone. Todos os áudios estão incluídos e as respostas ficam só nesta página.</p>
           <p>Cada rodada sorteia palavras diferentes. <strong>Start New Lesson</strong> começa outra aula do mesmo tamanho. Use <strong>Back to Main Page</strong> para mudar a quantidade. A próxima rodada não repete as palavras da anterior, a menos que você recarregue a página.</p>
           <p><strong><span class="word-count"></span> palavras em inglês com três letras</strong></p>
@@ -706,8 +752,19 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
           <span aria-hidden="true">→</span>
           <div>Book spelling<strong id="bookWord"></strong></div>
         </div>
+        <div id="checkHint" role="status" hidden>
+          Now tap Let’s Check!
+          <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v13m-5-5 5 5 5-5"/></svg>
+        </div>
         <div class="actions">
-          <button id="doneBtn" class="primary" type="button">I wrote it!</button>
+          <button id="doneBtn" type="button" disabled>
+            <svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <circle cx="11.5" cy="11.5" r="8.7"/>
+              <path d="M18 18l7 7" stroke-width="4"/>
+              <path d="M7.8 11.8l2.5 2.4 4.9-5.1" stroke-linejoin="round" stroke-width="2.1"/>
+            </svg>
+            Let’s Check!
+          </button>
           <button id="retryBtn" class="primary" type="button" hidden>Try again</button>
           <button id="revealBtn" class="secondary" type="button" hidden>Show book spelling</button>
         </div>
@@ -715,7 +772,7 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
       <div class="nav">
         <button id="prevBtn" class="secondary" type="button">← Back</button>
         <span id="counter" class="counter"></span>
-        <button id="nextBtn" class="primary" type="button">Next →</button>
+        <button id="nextBtn" class="primary" type="button" disabled>Next →</button>
       </div>
     </section>
   </section>
@@ -856,6 +913,8 @@ const picture = document.getElementById("picture");
 const hearBtn = document.getElementById("hearBtn");
 
 const doneBtn = document.getElementById("doneBtn");
+const nextBtn = document.getElementById("nextBtn");
+const checkHint = document.getElementById("checkHint");
 const revealBtn = document.getElementById("revealBtn");
 const message = document.getElementById("message");
 const reveal = document.getElementById("reveal");
@@ -1158,7 +1217,7 @@ function startLesson() {
   stopAudio();
   chooseLessonWords();
   index = 0;
-  attempts = WORDS.map(() => ({ letters:["","",""], kind:"", response:"", revealed:false }));
+  attempts = WORDS.map(() => ({ letters:["","",""], hasChecked:false, kind:"", response:"", revealed:false }));
   showScreen(lessonScreen);
   render();
 }
@@ -1170,7 +1229,7 @@ function renderProgress() {
   WORDS.forEach((_, i) => {
     const pip = document.createElement("span");
     pip.className = "pip";
-    if (attempts[i].kind) pip.classList.add("done");
+    if (attempts[i].hasChecked) pip.classList.add("done");
     if (i === index) pip.classList.add("current");
     progress.appendChild(pip);
   });
@@ -1204,6 +1263,18 @@ function compareLetters() {
   reveal.hidden = false;
   revealBtn.hidden = true;
 }
+function readyToCheck() {
+  return inputs.every(input => /^[A-Z]$/.test(input.value));
+}
+function updateActions(state) {
+  // Only the current spelling needs fresh feedback. A first check unlocks this
+  // card for the rest of the round, even after the child clears the boxes.
+  const ready = !state.kind && readyToCheck();
+  doneBtn.hidden = !!state.kind;
+  doneBtn.disabled = !ready;
+  checkHint.hidden = !ready;
+  nextBtn.disabled = !state.hasChecked;
+}
 function displayFeedback() {
   const state = attempts[index];
   const canRetry = !!state.kind && state.kind !== "exact";
@@ -1211,8 +1282,7 @@ function displayFeedback() {
   reveal.hidden = true;
   attempt.textContent = "";
   bookWord.textContent = "";
-  doneBtn.hidden = !!state.kind;
-  doneBtn.disabled = !!state.kind;
+  updateActions(state);
   retryBtn.hidden = !canRetry;
   revealBtn.hidden = !canRetry;
   revealBtn.disabled = !canRetry;
@@ -1242,7 +1312,7 @@ function render() {
   inputs.forEach((input,i) => {input.value = attempts[index].letters[i];});
   displayFeedback();
   document.getElementById("prevBtn").disabled = index === 0;
-  document.getElementById("nextBtn").textContent = index === WORDS.length - 1 ? "Finish Lesson →" : "Next →";
+  nextBtn.textContent = index === WORDS.length - 1 ? "Finish Lesson →" : "Next →";
   renderProgress();
 }
 function edited() {
@@ -1254,6 +1324,17 @@ function edited() {
   state.revealed = false;
   displayFeedback();
   renderProgress();
+  if (!doneBtn.disabled) {
+    // Leave the keyboard available for corrections, and show the check action.
+    requestAnimationFrame(() => {
+      if (doneBtn.disabled || doneBtn.hidden || !lessonScreen.classList.contains("active")) return;
+      const view = window.visualViewport;
+      const bottom = view ? view.offsetTop + view.height : window.innerHeight;
+      if (doneBtn.getBoundingClientRect().bottom + 12 > bottom) {
+        doneBtn.scrollIntoView({block:"nearest", inline:"nearest"});
+      }
+    });
+  }
 }
 function focusBox(i) {
   inputs[i].focus();
@@ -1290,6 +1371,7 @@ inputs.forEach((input, i) => {
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (i<2) focusBox(i+1);
+      else if (!doneBtn.disabled) doneBtn.focus();
       else input.blur();
     }
   });
@@ -1297,17 +1379,13 @@ inputs.forEach((input, i) => {
 
 doneBtn.addEventListener("click", () => {
   const state = attempts[index];
-  if (state.kind) return;
+  if (state.kind || !readyToCheck()) return;
   const text = collectAttempt();
   const target = WORDS[index].word;
-  if (!/^[A-Z]{3}$/.test(text)) {
-    message.textContent = "Put one letter in each box.";
-    focusBox(Math.max(0,inputs.findIndex(input => !input.value)));
-    return;
-  }
   inputs.forEach(input => input.blur());
   state.letters = Array.from(text);
   state.kind = classifyAttempt(target, text);
+  state.hasChecked = true;
   state.response = feedbackFor(target, text, state.kind);
   playClip("feedback-" + state.response, FEEDBACK_CLIPS[state.response], 1);
   displayFeedback();
@@ -1332,13 +1410,15 @@ document.getElementById("prevBtn").addEventListener("click", () => {
   render();
   window.scrollTo(0,0);
 });
-document.getElementById("nextBtn").addEventListener("click", () => {
+nextBtn.addEventListener("click", () => {
+  if (!attempts[index].hasChecked) return;
   if (index === WORDS.length - 1) { finishLesson(); return; }
   index++;
   render();
   window.scrollTo(0,0);
 });
 function finishLesson() {
+  if (!attempts.length || !attempts.every(state => state.hasChecked)) return;
   stopAudio();
   const summary = document.getElementById("wordSummary");
   summary.textContent = "";

@@ -1,4 +1,4 @@
-# Look • Listen • Write | Beta 3.0
+# Look • Listen • Write | Beta 3.1
 
 Choose 6 or 12 words from 99 picture clues. Children hear each English word, try a spelling, then get a sound and a spoken message about their attempt.
 
@@ -7,8 +7,9 @@ Choose 6 or 12 words from 99 picture clues. Children hear each English word, try
 1. On iPhone or iPad, open the [beta preview](https://raw.githack.com/bsestelo/English-lesson-beta/main/index.html) in Safari and select **Open the page** if prompted. On a computer you can open `index.html` in a browser. A file preview on a phone may display the first page without enabling any buttons.
 2. Pick **6 words** or **12 words** and tap **Start Lesson**. Ask what the picture shows.
 3. Tap **Hear the word** for the usual speed or **Hear it slowly** for the same voice about 25% slower. Either button can be tapped again.
-4. Let your child enter three letters. Tap **I wrote it!** when ready. She can tap a letter to replace it or use **Try again** for a fresh attempt. **Show book spelling** compares different spellings and underlines the letters that changed.
-5. Use **Next** to move on at any time. On the last card choose **Finish Lesson** to see all the words. **Start New Lesson** keeps the same length. **Back to Main Page** lets you change it. The previous set stays out of the next draw until the page reloads.
+4. Let your child put one letter in each box. When **Let’s Check!** turns orange, tap the magnifying glass button to hear the feedback. She can tap a letter to replace it or use **Try again** for a fresh attempt. **Show book spelling** compares different spellings and underlines the letters that changed.
+5. **Next** turns green after the first check on a word. Any three-letter attempt counts. Trying again is optional. The button stays unlocked if she changes her letters or comes back with **Back**.
+6. Check the last word to unlock **Finish Lesson** and see the full list. **Start New Lesson** keeps the same length. **Back to Main Page** lets you change it. The previous set stays out of the next draw until the page reloads.
 
 Open **Parent guide** to switch between English and Brazilian Portuguese. The lesson and voice prompts stay in English.
 
