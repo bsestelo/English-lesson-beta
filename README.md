@@ -1,42 +1,26 @@
-# Look • Listen • Write
+# Look • Listen • Write | Beta 2.0
 
-This independent beta includes 99 three-letter English words. The original 33 remain in the pool. The 66 additions include familiar objects, animals, family members, actions, feelings and numbers.
+This beta adds **🐢 Hear it slowly** to all 99 three-letter English words. Each lesson still has six words.
 
-## Try the lesson
+## Try it together
 
-Open `index.html` in a desktop browser. The single page includes the pictures and all 99 whole-word recordings. It does not need to fetch audio or use the device's speech voice. Some file previews, including on iPhone, can show the first screen without running its buttons. On iPhone or iPad, use the published beta link in Safari.
+1. On a computer, open `index.html` in a browser. On iPhone or iPad, open the [online beta preview](https://raw.githack.com/bsestelo/English-lesson-beta/main/index.html) in Safari. If the preview shows a confirmation, tap **Open the page**. The iPhone Files preview may show a screen without running the buttons.
+2. Tap **Start Lesson**. Look at the picture together and tap **Hear the word**.
+3. Tap **🐢 Hear it slowly** to hear the same person say the whole word once at about 75% of the usual speed. Let your child say it back. Tap **Hear it again** to compare it at normal speed. Each button works independently.
+4. Encourage your child to try three letters. For CAT, writing KET is a good attempt. Ask which sounds she heard. Use **I wrote it!** and **Show book spelling** to compare the spellings.
+5. After the sixth card, tap **Finish Lesson**. **Start New Lesson** chooses six words that were absent from the last round. Reloading the page clears that short history.
 
-1. Open **Parent guide** to see the complete alphabetized word bank. Choose **English** or **Português (Brasil)**. Only the guide switches language.
-2. Press **Start Lesson** for six different words. Look at the picture, then tap **Hear the word**. Tap **Hear it again** for one replay.
-3. Let your child try three letters, even if the spelling is approximate. Use **I wrote it!** and **Show book spelling** to compare the two versions.
-4. After the sixth word, select **Finish Lesson**. **Start New Lesson** skips the previous six. Earlier words can return. Reloading resets that short history.
+Open **Parent guide** for the full word list and instructions in English or Brazilian Portuguese. The child's lesson and all spoken words stay in English.
 
-## Publish to the beta repository only
+## Files and hosting
 
-Use [bsestelo/English-lesson-beta](https://github.com/bsestelo/English-lesson-beta). Keep the original production repository unchanged.
-
-- For an upload using GitHub's website, put just `index.html` at the root of the beta repository's `main` branch. Under **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**. Save.
-- For GitHub Actions, commit the complete extracted package, including `.github/workflows/pages.yml`. Set **Settings → Pages → Source** to **GitHub Actions** and run the included workflow on `main`.
-
-Use one publishing method. After deployment, open [the beta in Safari](https://bsestelo.github.io/English-lesson-beta/). Confirm that the home screen says 99 and the parent guide can switch languages.
-
-## The 66 new words
-
-ANT · APE · ARM · ART · BEE · BOX · BOY · CAB · CAN · CRY · CUT
-
-DAD · DIG · DOT · EAR · EAT · EYE · FLY · FOG · GEM · HAM · HOP
-
-HOT · HUG · HUT · ICE · ILL · JAM · JOY · KEY · LOG · MAD · MAN
-
-MOM · MOP · MUD · MUG · OAK · ONE · OWL · PAW · PEA · PET · PIE
-
-ROD · ROW · RUN · SAD · SAW · SEA · SIT · SIX · SKY · TAP · TEA
-
-TEN · TIE · TOE · TOY · TWO · WET · WIN · YAM · YES · ZIP · ZOO
+- `index.html` includes the pictures, lesson code and 198 audio clips. It works on its own in a browser with JavaScript enabled. It uses no online voice service.
+- `README.md` contains these instructions and the recording credits.
+- `.github/workflows/pages.yml` contains the GitHub Pages workflow for the [beta repository](https://github.com/bsestelo/English-lesson-beta). To use that workflow, select **GitHub Actions** under **Settings → Pages → Source** in the beta repository and run the workflow on `main`.
 
 ## Audio and pictures
 
-The pictures use the device's emoji and 16 original illustrations. American English recordings from Wikimedia Commons were converted to MP3 with adjusted levels, a low-frequency filter and short silence at the edges. Each clip plays at 92% speed. Adapted recordings retain the licenses indicated below. Open **Parent guide → Recording credits** for individual source links.
+The pictures use the device's emoji and 16 original illustrations. American English recordings from Wikimedia Commons were converted to MP3 with adjusted levels, a low-frequency filter and short silence at the edges. Normal playback uses the original lesson clips at 92% of the source speed. The turtle plays separate versions prepared at 69% of source speed using pitch-preserving time stretching. This makes the spoken words 25% slower than normal lesson playback. Both versions retain the licenses below. Open **Parent guide → Recording credits** for individual sources.
 
 - [Dvortygirl](https://commons.wikimedia.org/wiki/User:Dvortygirl) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · ANT, ARM, ART, BAG, BAT, BED, BEE, BOX, BOY, BUG, BUS, CAB, CAN, CAP, CAR, CAT, COW, CRY, CUP, CUT, DAD, DIG, DOG, DOT, EAR, EAT, EGG, FOG, FOX, GEM, HAM, HAT, HEN, HOP, HOT, HUG, HUT, ICE, ILL, JAM, JAR, JOY, KEY, KID, LEG, LIP, LOG, MAD, MAN, MAP, MOM, MOP, MUD, MUG, NET, NUT, OAK, ONE, OWL, PAN, PAW, PEA, PEN, PIE, PIG, POT, RAM, RAT, RED, ROD, ROW, RUN, SAD, SAW, SEA, SIT, SKY, SUN, TEA, TIE, TOE, TWO, VAN, WEB, WET, WIN, YES, ZIP
 - [Muke](https://commons.wikimedia.org/wiki/User:Muke) · Public domain · EYE, PIN
