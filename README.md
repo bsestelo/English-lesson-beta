@@ -1,24 +1,38 @@
-# Look • Listen • Write | Beta 2.0
+# Look • Listen • Write | Beta 3.0
 
-This beta adds **🐢 Hear it slowly** to all 99 three-letter English words. Each lesson still has six words.
+Choose 6 or 12 words from 99 picture clues. Children hear each English word, try a spelling, then get a sound and a spoken message about their attempt.
 
-## Try it together
+## Play together
 
-1. On a computer, open `index.html` in a browser. On iPhone or iPad, open the [online beta preview](https://raw.githack.com/bsestelo/English-lesson-beta/main/index.html) in Safari. If the preview shows a confirmation, tap **Open the page**. The iPhone Files preview may show a screen without running the buttons.
-2. Tap **Start Lesson**. Look at the picture together and tap **Hear the word**.
-3. Tap **🐢 Hear it slowly** to hear the same person say the whole word once at about 75% of the usual speed. Let your child say it back. Tap **Hear it again** to compare it at normal speed. Each button works independently.
-4. Encourage your child to try three letters. For CAT, writing KET is a good attempt. Ask which sounds she heard. Use **I wrote it!** and **Show book spelling** to compare the spellings.
-5. After the sixth card, tap **Finish Lesson**. **Start New Lesson** chooses six words that were absent from the last round. Reloading the page clears that short history.
+1. On iPhone or iPad, open the [beta preview](https://raw.githack.com/bsestelo/English-lesson-beta/main/index.html) in Safari and select **Open the page** if prompted. On a computer you can open `index.html` in a browser. A file preview on a phone may display the first page without enabling any buttons.
+2. Pick **6 words** or **12 words** and tap **Start Lesson**. Ask what the picture shows.
+3. Tap **Hear the word** for the usual speed or **Hear it slowly** for the same voice about 25% slower. Either button can be tapped again.
+4. Let your child enter three letters. Tap **I wrote it!** when ready. She can tap a letter to replace it or use **Try again** for a fresh attempt. **Show book spelling** compares different spellings and underlines the letters that changed.
+5. Use **Next** to move on at any time. On the last card choose **Finish Lesson** to see all the words. **Start New Lesson** keeps the same length. **Back to Main Page** lets you change it. The previous set stays out of the next draw until the page reloads.
 
-Open **Parent guide** for the full word list and instructions in English or Brazilian Portuguese. The child's lesson and all spoken words stay in English.
+Open **Parent guide** to switch between English and Brazilian Portuguese. The lesson and voice prompts stay in English.
 
-## Files and hosting
+## Listen for the feedback
 
-- `index.html` includes the pictures, lesson code and 198 audio clips. It works on its own in a browser with JavaScript enabled. It uses no online voice service.
-- `README.md` contains these instructions and the recording credits.
-- `.github/workflows/pages.yml` contains the GitHub Pages workflow for the [beta repository](https://github.com/bsestelo/English-lesson-beta). To use that workflow, select **GitHub Actions** under **Settings → Pages → Source** in the beta repository and run the workflow on `main`.
+| Cue | Example for CAT | What happens |
+| --- | --- | --- |
+| Clapping and green boxes | CAT | A little celebration and spoken praise |
+| Chime and gold boxes | KAT or KET | KAT gets praise for matching the sounds. KET gets a prompt to listen for the vowel. |
+| Playful tune and blue boxes | BOP | A gentle invitation to try again |
+
+For CAN written as KEN, listen for the prompt about the first and last sounds. Ask your child to say both words slowly. Differences in spelling are a normal part of learning English.
+
+The app compares the typed letters with individually reviewed examples and spelling patterns. It distinguishes likely same-sound attempts from partial matches. It may miss ideas your child can explain to you. There is no score or penalty. No microphone, account, or remote voice service is used. Answers stay in memory for the current lesson. The browser can remember your preferred guide language.
+
+## Files
+
+- `index.html` includes the complete lesson, picture clues, 198 whole-word clips and seven feedback clips.
+- `README.md` includes these instructions and the recording credits.
+- `.github/workflows/pages.yml` is the workflow for the [beta repository](https://github.com/bsestelo/English-lesson-beta). GitHub Pages must be enabled with GitHub Actions selected as its source for this workflow to deploy.
 
 ## Audio and pictures
+
+The three feedback cues were created for this lesson. The spoken encouragement was generated offline using the American English af_heart voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0. Each cue and its message share one MP3. Switching clips or changing cards stops the previous audio.
 
 The pictures use the device's emoji and 16 original illustrations. American English recordings from Wikimedia Commons were converted to MP3 with adjusted levels, a low-frequency filter and short silence at the edges. Normal playback uses the original lesson clips at 92% of the source speed. The turtle plays separate versions prepared at 69% of source speed using pitch-preserving time stretching. This makes the spoken words 25% slower than normal lesson playback. Both versions retain the licenses below. Open **Parent guide → Recording credits** for individual sources.
 
